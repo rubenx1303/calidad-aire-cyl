@@ -1,0 +1,7 @@
+cyl:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('CYL_DUCKDB_PATH', '../warehouse/cyl.duckdb') }}"
+      threads: 4

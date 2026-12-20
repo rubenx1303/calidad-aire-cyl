@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: slv_aire_horario
+    description: Datos horarios limpios (negativos a NULL), una fila por estación y hora.
+    data_tests:
+      - combinacion_unica:
+          arguments: {columnas: [fecha, hora, estacion_id]}
+    columns:
+      - name: hora
+        data_tests:
+          - en_rango:
+              arguments: {min_value: 0, max_value: 23}
+
+  - name: slv_aire_diario
+    description: Media diaria por estación. Une histórico, diario oficial y medias calculadas de los horarios.
+    data_tests:
+      - combinacion_unica:
+          arguments: {columnas: [fecha, estacion_id]}
+    columns:
+      - name: fecha
+        data_tests: [not_null]
+      - name: estacion_id
+        data_tests: [not_null]
+      - name: origen
+        data_tests:
+          - accepted_values:
+              arguments: {values: [junta_historico, junta_diario, calculado_horario]}
+      # Tras limpiar, nada puede quedar fuera de rango: si pasa, es un error del pipeline
+      - name: co_mg_m3
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 50}}
+      - name: no2_ug_m3
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 400}}
+      - name: o3_ug_m3
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 400}}
+      - name: pm10_ug_m3
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 1000}}
+      - name: pm25_ug_m3
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 500}}
+
+  - name: slv_clima_diario
+    description: Clima diario por ciudad (Open-Meteo, ERA5).
+    data_tests:
+      - combinacion_unica:
+          arguments: {columnas: [ciudad, fecha]}
+    columns:
+      - name: ciudad
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('ciudades'), field: ciudad}
+      - name: temp_max_c
+        data_tests:
+          - en_rango: {arguments: {min_value: -30, max_value: 48}, config: {severity: warn}}
+      - name: temp_min_c
+        data_tests:
+          - en_rango: {arguments: {min_value: -30, max_value: 48}, config: {severity: warn}}
+      - name: precipitacion_mm
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 250}, config: {severity: warn}}
+
+  - name: slv_estaciones
+    columns:
+      - name: estacion_id
+        data_tests: [unique, not_null]

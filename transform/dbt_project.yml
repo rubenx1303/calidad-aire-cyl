@@ -1,0 +1,28 @@
+name: cyl
+version: "1.0.0"
+profile: cyl
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  cyl:
+    bronze:
+      +schema: bronze
+      +materialized: view
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table
+
+seeds:
+  cyl:
+    +schema: ref
+    ciudades:
+      +column_types:
+        lat: double
+        lon: double

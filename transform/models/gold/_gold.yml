@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: gld_ciudad_dia
+    description: Ciudad y día con contaminación media de sus estaciones urbanas, clima y superaciones de la guía OMS.
+    data_tests:
+      - combinacion_unica:
+          arguments: {columnas: [ciudad, fecha]}
+    columns:
+      - name: ciudad
+        data_tests: [not_null]
+      - name: fecha
+        data_tests: [not_null]
+
+  - name: gld_ciudad_mes
+    description: Resumen mensual por ciudad para el panel.
+    data_tests:
+      - combinacion_unica:
+          arguments: {columnas: [ciudad, anio, mes]}

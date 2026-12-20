@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: bronce
+    description: >
+      Ficheros Parquet tal cual llegan de las APIs (data/bronze/<tabla>/*.parquet).
+      Equivale a la zona Files / tablas bronce de un lakehouse de Fabric.
+    config:
+      meta:
+        external_location: >-
+          read_parquet('{{ env_var("CYL_BRONZE_DIR") }}/{name}/*.parquet', union_by_name = true)
+    tables:
+      - name: aire_historico_diario
+        description: Junta CyL. Medias diarias por estación, 1997-2025.
+      - name: aire_diario
+        description: Junta CyL. Medias diarias del año en curso (se publica con retraso).
+      - name: aire_horario
+        description: Junta CyL. Datos horarios del día en curso, formato largo (un contaminante por fila).
+      - name: estaciones
+        description: Junta CyL. Catálogo de estaciones de control.
+      - name: clima_diario
+        description: Open-Meteo (reanálisis ERA5). Temperatura y precipitación diarias por ciudad.

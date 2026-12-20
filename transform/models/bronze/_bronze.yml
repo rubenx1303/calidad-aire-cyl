@@ -1,0 +1,33 @@
+version: 2
+
+# Avisos sobre los datos crudos: NO paran el pipeline (plata limpia esos valores),
+# pero quedan en el log para saber qué está llegando mal desde la fuente.
+# Los máximos coinciden con la macro maximo() que usa plata para limpiar.
+
+models:
+  - name: brz_aire_historico_diario
+    columns: &avisos_aire
+      - name: co_mg_m3
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 50}, config: {severity: warn}}
+      - name: no2_ug_m3
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 400}, config: {severity: warn}}
+      - name: o3_ug_m3
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 400}, config: {severity: warn}}
+      - name: pm10_ug_m3
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 1000}, config: {severity: warn}}
+      - name: pm25_ug_m3
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 500}, config: {severity: warn}}
+
+  - name: brz_aire_diario
+    columns: *avisos_aire
+
+  - name: brz_aire_horario
+    columns:
+      - name: valor
+        data_tests:
+          - en_rango: {arguments: {min_value: 0, max_value: 1000}, config: {severity: warn}}

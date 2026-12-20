@@ -1,0 +1,24 @@
+# Entorno y temporales (en local van a D:, esto es por si acaso)
+.venv/
+.local/
+__pycache__/
+*.pyc
+
+# Oro y base de datos: se regeneran desde bronce en cada ejecución
+data/gold/
+warehouse/
+*.duckdb
+*.duckdb.wal
+
+# dbt
+transform/target/
+transform/logs/
+transform/dbt_packages/
+logs/
+
+# Varios
+.env
+*.tmp
+
+# Identificador local de dbt
+transform/.user.yml
