@@ -5,6 +5,14 @@ con coste **0 €**. Descarga cada día la contaminación de las estaciones de l
 y el clima (temperatura y lluvia) de 13 ciudades. Después los limpia, los agrega por ciudad y día
 y comprueba la calidad de los datos con tests.
 
+![Portada del panel](docs/capturas/inicio.jpg)
+
+| El tiempo y el aire en cada ciudad | El recorrido del dato por las capas |
+|---|---|
+| ![Tarjetas de ciudad](docs/capturas/ciudades.jpg) | ![Flujo bronce, plata y oro](docs/capturas/flujo.jpg) |
+
+![Evolución de PM10 en Salamanca](docs/capturas/salamanca.jpg)
+
 ## Arquitectura
 
 ```
