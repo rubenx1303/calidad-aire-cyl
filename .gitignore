@@ -16,6 +16,9 @@ transform/logs/
 transform/dbt_packages/
 logs/
 
+# Notas personales (guion de presentación, etc.)
+privado/
+
 # Varios
 .env
 *.tmp

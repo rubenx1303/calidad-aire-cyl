@@ -10,4 +10,15 @@ toolbarMode = "minimal"  # sin botón "Deploy" (Streamlit Cloud): todo se queda 
 
 [theme]
 base = "light"
-primaryColor = "#2563eb"
+primaryColor = "#1d4ed8"
+backgroundColor = "#f6f4ef"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+borderColor = "#e5e0d5"
+baseRadius = "12px"
+
+[theme.sidebar]
+backgroundColor = "#0f172a"
+textColor = "#e2e8f0"
+secondaryBackgroundColor = "#1e293b"
+borderColor = "#1e293b"

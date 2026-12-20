@@ -62,7 +62,8 @@ y los temporales de dbt en `D:\dev\` para que no pasen por OneDrive.
 
 Aplicación local (Streamlit) con menú lateral:
 
-- **Inicio:** cómo funciona, diagrama de capas, equivalencia con Fabric y estado actual.
+- **Inicio:** el tiempo y la calidad del aire de cada ciudad (estilo app del tiempo) y el flujo animado bronce → plata → oro.
+- **Cómo funciona:** sigue un dato real de una ciudad y un día por cada capa, con las filas y el SQL de cada paso.
 - **Ejecutar:** lanza el pipeline con un botón y muestra el registro en vivo.
 - **Explorar capas:** tablas de bronce, plata y oro, con el SQL de dbt que las crea.
 - **Panel por ciudad:** evolución mensual con la guía OMS, temperatura, lluvia y comparativa entre ciudades.
