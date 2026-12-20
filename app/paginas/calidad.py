@@ -6,22 +6,22 @@ import streamlit as st
 import datos
 import ui
 
-ESTADO = {"pass": "✅ Correcto", "warn": "⚠️ Aviso", "fail": "❌ Error", "error": "❌ Error"}
+ESTADO = {"pass": "Correcto", "warn": "Aviso", "fail": "Error", "error": "Error"}
 
 
 def capa(nombre: str) -> str:
     if "brz_" in nombre:
-        return "🥉 Bronce"
+        return "Bronce"
     if "slv_" in nombre:
-        return "🥈 Plata"
+        return "Plata"
     if "gld_" in nombre:
-        return "🥇 Oro"
-    return "📋 Reglas de negocio"
+        return "Oro"
+    return "Reglas de negocio"
 
 
 def pagina():
     ui.hero("Calidad", "¿Me puedo fiar de los datos?",
-            "En cada ejecución, dbt pasa 50 comprobaciones. <b>Error</b>: el pipeline se para y GitHub avisa "
+            "En cada ejecución, dbt comprueba los datos capa a capa. <b>Error</b>: el pipeline se para y GitHub avisa "
             "por email. <b>Aviso</b>: sigue adelante, pero queda anotado para revisarlo.")
     fichero = datos.DBT_TARGET / "run_results.json"
     if not fichero.exists():
@@ -40,14 +40,14 @@ def pagina():
     df = pd.DataFrame(filas)
 
     k = st.columns(4)
-    ui.kpi(k[0], "Comprobaciones", str(len(df)))
-    ui.kpi(k[1], "Correctas", str((df.Resultado == "✅ Correcto").sum()))
-    ui.kpi(k[2], "Avisos", str((df.Resultado == "⚠️ Aviso").sum()))
-    ui.kpi(k[3], "Errores", str((df.Resultado == "❌ Error").sum()),
+    ui.kpi(k[0], "Tests", str(len(df)))
+    ui.kpi(k[1], "Correctas", str((df.Resultado == "Correcto").sum()))
+    ui.kpi(k[2], "Avisos", str((df.Resultado == "Aviso").sum()))
+    ui.kpi(k[3], "Errores", str((df.Resultado == "Error").sum()),
            f"última ejecución {res['metadata']['generated_at'][:16].replace('T', ' ')} UTC")
     st.write("")
 
-    avisos = df[df.Resultado != "✅ Correcto"]
+    avisos = df[df.Resultado != "Correcto"]
     if len(avisos):
         st.subheader("Para revisar")
         for r in avisos.itertuples():

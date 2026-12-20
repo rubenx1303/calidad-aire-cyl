@@ -38,8 +38,6 @@ BASE_CSS = """
 @keyframes cyl-drop {0%{transform:translateY(-4px);opacity:0} 30%{opacity:1} 100%{transform:translateY(14px);opacity:0}}
 @keyframes cyl-ring {from{stroke-dashoffset:113}}
 @keyframes cyl-flow {0%{left:-4%;opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{left:100%;opacity:0}}
-@keyframes cyl-pulse {0%{box-shadow:0 0 0 0 var(--g)} 70%{box-shadow:0 0 0 16px transparent} 100%{box-shadow:0 0 0 0 transparent}}
-@keyframes cyl-sheen {0%{transform:translateX(-120%) rotate(25deg)} 60%,100%{transform:translateX(220%) rotate(25deg)}}
 
 .cyl-sky {position:relative; overflow:hidden; border-radius:26px; padding:38px 42px 30px; color:#fff; margin:0 0 22px;
   background:linear-gradient(120deg,#0b1d3a,#123a6b,#1d6fd8,#3aa0e8,#123a6b); background-size:320% 320%;
@@ -83,43 +81,40 @@ BASE_CSS = """
 .cyl-wrap {container-type:inline-size;}
 .cyl-flow {display:flex; align-items:flex-start; justify-content:space-between; gap:0; margin:8px 0 6px; padding:24px 10px 8px;
   background:linear-gradient(180deg,#ffffff,#fbfaf7); border:1px solid #e5e0d5; border-radius:24px;}
-.cyl-node {position:relative; flex:0 1 140px; min-width:96px; text-align:center; animation:cyl-up .7s ease both;}
-.cyl-node .medal {position:relative; width:78px; height:78px; margin:0 auto 10px; border-radius:50%; overflow:hidden;
-  display:flex; align-items:center; justify-content:center; font-size:2rem; color:#fff;
-  background:var(--m); box-shadow:inset 0 -6px 14px rgba(0,0,0,.22), inset 0 6px 12px rgba(255,255,255,.45);
-  animation:cyl-pulse 2.6s infinite; animation-delay:var(--d);}
-.cyl-node .medal::after {content:""; position:absolute; top:-30%; left:0; width:30%; height:160%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent); animation:cyl-sheen 4s ease-in-out infinite;
-  animation-delay:var(--d);}
-.cyl-node .t {font-weight:800; color:#0f172a; font-size:1rem;}
-.cyl-node .n {font-size:1.25rem; font-weight:750; color:var(--k); margin-top:2px;}
-.cyl-node .s {font-size:.76rem; color:#64748b; line-height:1.3; margin-top:2px; padding:0 4px;}
-.cyl-node .tip {position:absolute; z-index:5; left:50%; top:90px; transform:translateX(-50%) translateY(6px); width:230px;
-  background:#0f172a; color:#f1f5f9; font-size:.8rem; text-align:left; isolation:isolate; line-height:1.4; padding:10px 12px; border-radius:12px;
-  opacity:0; pointer-events:none; transition:all .2s ease; box-shadow:0 12px 30px -12px rgba(0,0,0,.5);}
+.cyl-node {position:relative; flex:0 1 140px; min-width:96px; text-align:center; animation:cyl-up .6s ease both;}
+.cyl-node .medal {width:56px; height:56px; margin:0 auto 10px; border-radius:50%; display:flex; align-items:center;
+  justify-content:center; background:#fff; border:1.5px solid var(--k); transition:background .2s ease;}
+.cyl-node .medal img {width:26px; height:26px;}
+.cyl-node:hover .medal {background:var(--g);}
+.cyl-node .t {font-weight:700; color:#0f172a; font-size:.95rem;}
+.cyl-node .n {font-size:1.15rem; font-weight:700; color:var(--k); margin-top:2px; font-variant-numeric:tabular-nums;}
+.cyl-node .s {font-size:.74rem; color:#64748b; line-height:1.3; margin-top:2px; padding:0 4px;}
+.cyl-node .tip {position:absolute; z-index:5; left:50%; top:66px; transform:translateX(-50%) translateY(4px); width:230px;
+  background:#fff; color:#334155; border:1px solid #e5e0d5; font-size:.8rem; text-align:left; line-height:1.45;
+  padding:10px 12px; border-radius:10px; opacity:0; pointer-events:none; transition:opacity .15s ease, transform .15s ease;
+  box-shadow:0 10px 24px -12px rgba(15,23,42,.35);}
+.cyl-node .tip b {color:#0f172a;} .cyl-node .tip i {color:#64748b;}
 .cyl-node:hover {z-index:20;}
 .cyl-node:hover .tip {opacity:1; transform:translateX(-50%) translateY(0);}
-.cyl-pipe {position:relative; flex:1 1 60px; height:10px; margin-top:34px; border-radius:999px; min-width:28px;
-  background:linear-gradient(90deg,var(--a),var(--b)); opacity:.9;}
-.cyl-pipe::before {content:""; position:absolute; inset:3px 0; border-radius:999px; background:rgba(255,255,255,.55);}
-.cyl-pipe i {position:absolute; top:-3px; width:16px; height:16px; border-radius:50%; background:var(--b);
-  box-shadow:0 0 0 3px #fff, 0 0 14px var(--b); animation:cyl-flow 2.4s linear infinite;}
-.cyl-pipe i:nth-child(2) {animation-delay:.8s;} .cyl-pipe i:nth-child(3) {animation-delay:1.6s;}
+.cyl-pipe {position:relative; flex:1 1 60px; height:2px; margin-top:28px; min-width:24px; background:#e2ddd2;}
+.cyl-pipe i {position:absolute; top:-2px; width:6px; height:6px; border-radius:50%; background:var(--b);
+  animation:cyl-flow 3s linear infinite;}
+.cyl-pipe i:nth-child(2) {animation-delay:1.5s;}
 .cyl-hint {text-align:center; font-size:.78rem; color:#94a3b8; margin-bottom:14px;}
 
 @container (max-width: 820px) {
-  .cyl-node {min-width:88px;}
-  .cyl-node .medal {width:62px; height:62px; font-size:1.55rem;}
-  .cyl-node .n {font-size:1.02rem;}
+  .cyl-node {min-width:84px;}
+  .cyl-node .medal {width:48px; height:48px;}
+  .cyl-node .medal img {width:22px; height:22px;}
+  .cyl-node .n {font-size:1rem;}
   .cyl-node .s {font-size:.7rem;}
-  .cyl-node .tip {top:74px; width:200px;}
-  .cyl-pipe {margin-top:26px; min-width:18px;}
-  .cyl-pipe i {width:12px; height:12px; top:-1px;}
+  .cyl-node .tip {top:58px; width:200px;}
+  .cyl-pipe {margin-top:24px; min-width:14px;}
 }
 @container (max-width: 460px) {
   .cyl-flow {flex-direction:column; align-items:center;}
   .cyl-node {flex:0 0 auto;}
-  .cyl-pipe {width:10px; height:40px; flex:0 0 40px; margin:4px 0;}
+  .cyl-pipe {width:2px; height:28px; flex:0 0 28px; margin:6px 0;}
   .cyl-pipe i {display:none;}
 }
 @media (prefers-reduced-motion: reduce) {
@@ -263,26 +258,42 @@ def tiempo(filas: list[dict]):
 
 # --- Flujo bronce → plata → oro ---------------------------------------------------
 
+# color de la capa y fondo suave al pasar el ratón
 MEDALLAS = {
-    "fuente": ("radial-gradient(circle at 35% 30%,#cbd5e1,#475569)", "#475569", "rgba(71,85,105,.35)"),
-    "bronce": ("radial-gradient(circle at 35% 30%,#f2c193,#b0662a 55%,#6e3812)", "#b0662a", "rgba(176,102,42,.45)"),
-    "plata": ("radial-gradient(circle at 35% 30%,#ffffff,#a7b2c2 55%,#5b6676)", "#64748b", "rgba(123,135,152,.45)"),
-    "oro": ("radial-gradient(circle at 35% 30%,#fff1b8,#d9a62e 55%,#8a6110)", "#b7871b", "rgba(201,150,42,.5)"),
-    "uso": ("radial-gradient(circle at 35% 30%,#bfdbfe,#1d4ed8 60%,#1e3a8a)", "#1d4ed8", "rgba(29,78,216,.4)"),
+    "fuente": ("#475569", "#f1f5f9"),
+    "bronce": ("#a0581f", "#fbf1e8"),
+    "plata": ("#6b7686", "#f2f4f7"),
+    "oro": ("#a87b12", "#fbf5e2"),
+    "uso": ("#1d4ed8", "#eef3fe"),
+}
+
+# Iconos de línea 24×24, todos con el mismo trazo
+_TRAZOS = {
+    "api": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/>',
+    "archivo": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    "filtro": '<path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/>',
+    "calendario": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    "tabla": '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',
+    "grafico": '<path d="M4 20h16M7 16v-3M12 16V8M17 16v-6"/>',
 }
 
 
-def flujo(etapas: list[dict], pista: str = "Pasa el ratón por cada medalla para ver qué ocurre en ella."):
-    """etapas: dicts con tipo (fuente|bronce|plata|oro|uso), icono, titulo, numero, sub, tip."""
+def icono_linea(nombre: str, color: str) -> str:
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{color}" '
+           f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{_TRAZOS[nombre]}</svg>')
+    return _img(svg, "")
+
+
+def flujo(etapas: list[dict], pista: str = "Pasa el ratón por cada paso para ver qué ocurre en él."):
+    """etapas: dicts con tipo (fuente|bronce|plata|oro|uso), icono (clave de _TRAZOS), titulo, numero, sub, tip."""
     partes = []
     for i, et in enumerate(etapas):
-        m, k, g = MEDALLAS[et["tipo"]]
+        k, g = MEDALLAS[et["tipo"]]
         if i:
-            a = MEDALLAS[etapas[i - 1]["tipo"]][1]
-            partes.append(f'<div class="cyl-pipe" style="--a:{a};--b:{k}"><i></i><i></i><i></i></div>')
+            partes.append(f'<div class="cyl-pipe" style="--b:{k}"><i></i><i></i></div>')
         partes.append(
-            f'<div class="cyl-node" style="--m:{m};--k:{k};--g:{g};--d:{i * .5:.1f}s;animation-delay:{i * .12:.2f}s">'
-            f'<div class="medal">{et["icono"]}</div><div class="t">{_e(et["titulo"])}</div>'
+            f'<div class="cyl-node" style="--k:{k};--g:{g};animation-delay:{i * .08:.2f}s">'
+            f'<div class="medal">{icono_linea(et["icono"], k)}</div><div class="t">{_e(et["titulo"])}</div>'
             f'<div class="n">{_e(et.get("numero", ""))}</div><div class="s">{_e(et.get("sub", ""))}</div>'
             f'<div class="tip">{et.get("tip", "")}</div></div>'
         )
@@ -292,18 +303,18 @@ def flujo(etapas: list[dict], pista: str = "Pasa el ratón por cada medalla para
 
 def etapas_generales(bronce: int, plata: int, oro: int, tests: str) -> list[dict]:
     return [
-        {"tipo": "fuente", "icono": "🛰️", "titulo": "Fuentes", "numero": "2 APIs", "sub": "Junta CyL + Open-Meteo",
+        {"tipo": "fuente", "icono": "api", "titulo": "Fuentes", "numero": "2 APIs", "sub": "Junta CyL + Open-Meteo",
          "tip": "<b>Origen.</b> Python descarga los datos públicos 4 veces al día (GitHub Actions). "
                 "Si la API pide calma, espera y reintenta.<br><i>En Fabric: Data Pipeline / Copy data.</i>"},
-        {"tipo": "bronce", "icono": "📥", "titulo": "Bronce", "numero": _miles(bronce), "sub": "filas crudas, sin tocar",
+        {"tipo": "bronce", "icono": "archivo", "titulo": "Bronce", "numero": _miles(bronce), "sub": "filas crudas, sin tocar",
          "tip": "<b>Tal cual llegan.</b> Ficheros Parquet con la fecha de descarga. Si algo falla después, "
                 "se reconstruye todo desde aquí.<br><i>En Fabric: Files del lakehouse.</i>"},
-        {"tipo": "plata", "icono": "🧹", "titulo": "Plata", "numero": _miles(plata), "sub": "filas limpias",
+        {"tipo": "plata", "icono": "filtro", "titulo": "Plata", "numero": _miles(plata), "sub": "filas limpias",
          "tip": "<b>Limpieza con dbt.</b> Sin duplicados, nombres unificados, una columna por contaminante, "
                 "valores imposibles fuera.<br><i>En Fabric: tablas Delta.</i>"},
-        {"tipo": "oro", "icono": "✨", "titulo": "Oro", "numero": _miles(oro), "sub": "días-ciudad listos",
+        {"tipo": "oro", "icono": "tabla", "titulo": "Oro", "numero": _miles(oro), "sub": "días-ciudad listos",
          "tip": "<b>Listo para analizar.</b> Una fila por ciudad y día: contaminación media, clima y guía OMS. "
                 f"Antes pasan {tests} comprobaciones de calidad.<br><i>En Fabric: modelo semántico.</i>"},
-        {"tipo": "uso", "icono": "📈", "titulo": "Panel", "numero": "Power BI", "sub": "este panel o Power BI Desktop",
+        {"tipo": "uso", "icono": "grafico", "titulo": "Panel", "numero": "Power BI", "sub": "este panel o Power BI Desktop",
          "tip": "<b>Uso.</b> Gráficos y análisis sobre la capa oro.<br><i>En Fabric: informe de Power BI.</i>"},
     ]

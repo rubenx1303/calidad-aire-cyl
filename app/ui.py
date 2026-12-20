@@ -138,7 +138,7 @@ def paso(numero: int, titulo: str, color: str = AZUL):
 
 
 def fabric(texto: str):
-    st.markdown(f'<div class="fabric">🏭 <b>En Fabric:</b> {texto}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="fabric"><b>En Fabric:</b> {texto}</div>', unsafe_allow_html=True)
 
 
 def miles(n) -> str:

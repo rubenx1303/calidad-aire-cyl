@@ -7,7 +7,7 @@ import streamlit as st
 
 import ui
 
-st.set_page_config(page_title="Calidad del aire CyL", page_icon="🌍", layout="wide")
+st.set_page_config(page_title="Calidad del aire CyL", page_icon=":material/air:", layout="wide")
 ui.estilos()
 
 paginas = {
@@ -27,7 +27,7 @@ paginas = {
 
 nav = st.navigation(paginas)
 with st.sidebar:
-    st.markdown("### 🌍 Aire CyL")
+    st.markdown("### Aire CyL")
     st.caption("Pipeline medallion · DuckDB · dbt · GitHub Actions")
     st.divider()
     st.caption("Fuentes: Junta de Castilla y León (datos abiertos) y Open-Meteo (ERA5, CC BY 4.0).")

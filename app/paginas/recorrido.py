@@ -41,7 +41,7 @@ def pagina():
     defecto = ult_h.date() if hasattr(ult_h, "date") else dt.date.today()
     dia = c2.date_input("Día", value=defecto, min_value=dt.date(1997, 1, 1), max_value=dt.date.today(),
                         format="DD/MM/YYYY")
-    c3.markdown('<div class="nota">💡 Los días de hoy en adelante pasan por los datos <b>horarios</b> '
+    c3.markdown('<div class="nota">Los días de hoy en adelante pasan por los datos <b>horarios</b> '
                 '(se ve la transformación completa). Los días antiguos vienen del histórico <b>diario</b>.</div>',
                 unsafe_allow_html=True)
 
@@ -72,22 +72,22 @@ def pagina():
 
     # --- Flujo animado: cuántas filas quedan en cada capa -------------------------
     etapas = [
-        {"tipo": "fuente", "icono": "🛰️", "titulo": "APIs", "numero": "2", "sub": "Junta + Open-Meteo",
+        {"tipo": "fuente", "icono": "api", "titulo": "APIs", "numero": "2", "sub": "Junta + Open-Meteo",
          "tip": "Python pide los datos de ese día a las dos APIs."},
-        {"tipo": "bronce", "icono": "📥", "titulo": "Bronce", "numero": ui.miles(len(bronce) + len(clima_b)),
+        {"tipo": "bronce", "icono": "archivo", "titulo": "Bronce", "numero": ui.miles(len(bronce) + len(clima_b)),
          "sub": "filas crudas", "tip": "Tal cual llegan: una fila por estación, hora y contaminante, más el clima."},
     ]
     if len(horario):
-        etapas.append({"tipo": "plata", "icono": "🧹", "titulo": "Plata horaria", "numero": ui.miles(len(horario)),
+        etapas.append({"tipo": "plata", "icono": "filtro", "titulo": "Plata horaria", "numero": ui.miles(len(horario)),
                        "sub": "estación × hora", "tip": "Una columna por contaminante, nombres unificados, sin duplicados."})
     etapas += [
-        {"tipo": "plata", "icono": "📊", "titulo": "Plata diaria", "numero": ui.miles(len(diario)),
+        {"tipo": "plata", "icono": "calendario", "titulo": "Plata diaria", "numero": ui.miles(len(diario)),
          "sub": "una por estación", "tip": "Media del día de cada estación (con al menos 18 horas válidas)."},
-        {"tipo": "oro", "icono": "✨", "titulo": "Oro", "numero": ui.miles(len(oro)), "sub": "ciudad y día",
+        {"tipo": "oro", "icono": "tabla", "titulo": "Oro", "numero": ui.miles(len(oro)), "sub": "ciudad y día",
          "tip": "Media de las estaciones de la ciudad + clima + comparación con la OMS."},
     ]
     animado.flujo(etapas, f"{ciudad}, {ui.fecha(dia)}: así se reduce el volumen a medida que el dato se limpia y se "
-                          "resume. Pasa el ratón por cada medalla.")
+                          "resume. Pasa el ratón por cada paso.")
 
     if not len(bronce) and not len(clima_b):
         st.warning("Ese día no hay datos de esta ciudad (puede ser un hueco de la fuente). Prueba con otro día.")
@@ -103,7 +103,7 @@ def pagina():
     b.markdown("**Open-Meteo** · clima  \n"
                "Reanálisis meteorológico ERA5. Temperatura y lluvia diarias de cada ciudad. "
                "Gratis y sin registro.")
-    st.markdown('<div class="nota">⚙️ Un programa en <b>Python</b> (<code>src/cyl_pipeline/ingest.py</code>) '
+    st.markdown('<div class="nota">Un programa en <b>Python</b> (<code>src/cyl_pipeline/ingest.py</code>) '
                 'llama a estas APIs. Si la API dice «espera», espera y reintenta. <b>GitHub Actions</b> lo lanza '
                 'solo, 4 veces al día.</div>', unsafe_allow_html=True)
     ui.fabric("un <b>Data Pipeline</b> programado con una actividad <i>Copy data</i> o un notebook.")
@@ -121,7 +121,7 @@ def pagina():
     tabla(bronce)
     st.write("Y del clima, una fila por ciudad y día:")
     tabla(clima_b, 110)
-    st.markdown('<div class="nota">📁 Se guarda en ficheros <b>Parquet</b> (formato de columnas, comprimido) en '
+    st.markdown('<div class="nota">Se guarda en ficheros <b>Parquet</b> (formato de columnas, comprimido) en '
                 '<code>data/bronze/</code>. Solo se reescriben si llega algo nuevo, para que el repositorio no '
                 'crezca sin motivo.</div>', unsafe_allow_html=True)
     ui.fabric("la zona <b>Files</b> del lakehouse.")
@@ -178,7 +178,7 @@ def pagina():
 
     # --- 5. Tests ---------------------------------------------------------------
     st.divider()
-    ui.paso(5, "Control de calidad: 50 comprobaciones en cada ejecución", "#15803d")
+    ui.paso(5, "Control de calidad: 37 tests en cada ejecución", "#15803d")
     st.markdown(
         "- **En bronce avisan** si llega algo raro desde la fuente (no paran el proceso).\n"
         "- **En plata y oro paran el pipeline** si algo se cuela: claves repetidas, vacíos donde no puede "
@@ -186,7 +186,7 @@ def pagina():
         "- **Ejemplo real:** el sensor de ozono de Burgos1 dio en 1997 valores imposibles (700-990 µg/m³). "
         "Bronce lo avisó, plata lo limpió y en oro no aparece."
     )
-    st.page_link("paginas/calidad.py", label="Ver el resultado de los tests →", icon="✅")
+    st.page_link("paginas/calidad.py", label="Ver el resultado de los tests →", icon=":material/verified:")
     ui.fabric("reglas de <b>data quality</b> y alertas del pipeline.")
 
     # --- 6. Uso -----------------------------------------------------------------
@@ -194,7 +194,7 @@ def pagina():
     ui.paso(6, "Uso: paneles y análisis", AZUL)
     st.write("La capa oro es la que se analiza: este panel la lee de DuckDB y Power BI Desktop puede abrir "
              "los ficheros de `data/gold/`.")
-    st.page_link("paginas/ciudad.py", label=f"Ver la evolución de {ciudad} →", icon="📈")
+    st.page_link("paginas/ciudad.py", label=f"Ver la evolución de {ciudad} →", icon=":material/monitoring:")
 
 
 pagina()

@@ -60,8 +60,8 @@ def pagina():
     tests = "50"
     animado.flujo(animado.etapas_generales(int(r.bronce), int(r.plata), int(r.oro), tests))
     c1, c2 = st.columns(2)
-    c1.page_link("paginas/recorrido.py", label="Seguir un dato real paso a paso", icon="🧭")
-    c2.page_link("paginas/ciudad.py", label="Ver la evolución de Salamanca", icon="📈")
+    c1.page_link("paginas/recorrido.py", label="Seguir un dato real paso a paso", icon=":material/route:")
+    c2.page_link("paginas/ciudad.py", label="Ver la evolución de Salamanca", icon=":material/monitoring:")
 
 
 pagina()

@@ -45,8 +45,8 @@ Open-Meteo (ERA5)             ─► clima_diario ──────────
 
 ## Uso en local (Windows)
 
-Requisitos: [uv](https://docs.astral.sh/uv/). `run.ps1` deja el entorno de Python, la caché, la base DuckDB
-y los temporales de dbt en `D:\dev\` para que no pasen por OneDrive.
+Requisitos: [uv](https://docs.astral.sh/uv/). `run.ps1` deja el entorno de Python, la base DuckDB y los
+temporales de dbt en `C:\dev\calidad-aire-cyl` para que no pasen por OneDrive.
 
 ```powershell
 .\run.ps1 backfill    # primera vez: histórico completo + transformación (unos minutos)

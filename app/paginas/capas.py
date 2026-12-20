@@ -4,9 +4,9 @@ import datos
 import ui
 
 CAPAS = {
-    "🥉 Bronce": ("bronze", "bronce", "Datos crudos, tal cual llegan. Vistas sobre los ficheros Parquet."),
-    "🥈 Plata": ("silver", "plata", "Datos limpios, unificados y sin duplicados."),
-    "🥇 Oro": ("gold", "oro", "Tablas finales para analizar: ciudad × día y ciudad × mes."),
+    "Bronce": ("bronze", "bronce", "Datos crudos, tal cual llegan. Vistas sobre los ficheros Parquet."),
+    "Plata": ("silver", "plata", "Datos limpios, unificados y sin duplicados."),
+    "Oro": ("gold", "oro", "Tablas finales para analizar: ciudad × día y ciudad × mes."),
 }
 
 
@@ -17,8 +17,8 @@ def pagina():
         st.info("Todavía no hay datos. Ve a **Ejecutar**.")
         return
 
-    capa = st.segmented_control("Capa", list(CAPAS), default="🥇 Oro", label_visibility="collapsed")
-    esquema, clave, desc = CAPAS[capa or "🥇 Oro"]
+    capa = st.segmented_control("Capa", list(CAPAS), default="Oro", label_visibility="collapsed")
+    esquema, clave, desc = CAPAS[capa or "Oro"]
     st.markdown(f'<div class="nota" style="border-left:5px solid {ui.CAPA[clave]}">{ui.e(desc)}</div>',
                 unsafe_allow_html=True)
     st.write("")
