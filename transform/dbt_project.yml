@@ -7,6 +7,9 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 test-paths: ["tests"]
 
+flags:
+  send_anonymous_usage_stats: false  # sin telemetría hacia dbt Labs
+
 models:
   cyl:
     bronze:

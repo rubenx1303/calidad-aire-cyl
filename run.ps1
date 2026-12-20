@@ -2,6 +2,7 @@
 #   .\run.ps1 backfill   -> descarga el histórico (una sola vez)
 #   .\run.ps1 daily      -> descarga lo de hoy y transforma (lo que hace GitHub Actions)
 #   .\run.ps1 transform  -> solo dbt (plata y oro + tests)
+#   .\run.ps1 panel      -> abre el panel con menú en el navegador
 # Entorno de Python, caché de uv, base DuckDB y temporales de dbt van a $LocalDir.
 
 $LocalDir = 'D:\dev\calidad-aire-cyl'
@@ -23,7 +24,13 @@ $env:PYTHONUTF8             = '1'
 
 Push-Location $PSScriptRoot
 try {
-    uv run cyl @args
+    if ($args.Count -gt 0 -and $args[0] -eq 'panel') {
+        # Panel con menú en el navegador: http://localhost:8501  (Ctrl+C para cerrarlo)
+        Start-Job { Start-Sleep 4; Start-Process 'http://localhost:8501' } | Out-Null
+        uv run --group panel streamlit run app/panel.py
+    } else {
+        uv run cyl @args
+    }
     exit $LASTEXITCODE
 } finally {
     Pop-Location

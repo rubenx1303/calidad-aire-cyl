@@ -1,0 +1,13 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+port = 8501
+
+[client]
+toolbarMode = "minimal"  # sin botón "Deploy" (Streamlit Cloud): todo se queda en local
+
+[theme]
+base = "light"
+primaryColor = "#2563eb"

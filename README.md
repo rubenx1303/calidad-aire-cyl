@@ -54,6 +54,26 @@ y los temporales de dbt en `D:\dev\` para que no pasen por OneDrive.
 .\run.ps1 transform   # solo plata, oro y tests
 ```
 
+## Panel con menú
+
+```powershell
+.\run.ps1 panel       # abre http://localhost:8501 (Ctrl+C en la terminal para cerrarlo)
+```
+
+Aplicación local (Streamlit) con menú lateral:
+
+- **Inicio:** cómo funciona, diagrama de capas, equivalencia con Fabric y estado actual.
+- **Ejecutar:** lanza el pipeline con un botón y muestra el registro en vivo.
+- **Explorar capas:** tablas de bronce, plata y oro, con el SQL de dbt que las crea.
+- **Panel por ciudad:** evolución mensual con la guía OMS, temperatura, lluvia y comparativa entre ciudades.
+- **Calidad:** resultado de cada test de la última ejecución.
+
+### Con Power BI Desktop (opcional, gratis)
+
+1. Instala Power BI Desktop desde Microsoft Store (gratis; **no** publiques en Power BI Service, que es de pago).
+2. *Obtener datos → Parquet* → `data/gold/gld_ciudad_dia.parquet` y `data/gold/gld_ciudad_mes.parquet`.
+3. Tras `.\run.ps1 daily`, pulsa *Actualizar* en Power BI.
+
 ## Tests de calidad
 
 Patrón: **bronce detecta, plata limpia, y en plata ya no se tolera nada raro.**
