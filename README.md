@@ -57,7 +57,7 @@ y los temporales de dbt en `D:\dev\` para que no pasen por OneDrive.
 ## Panel con menú
 
 ```powershell
-.\run.ps1 panel       # abre http://localhost:8501 (Ctrl+C en la terminal para cerrarlo)
+.\run.ps1 panel       # o doble clic en "Abrir panel.cmd". Abre http://localhost:8501 (Ctrl+C en la terminal para cerrarlo)
 ```
 
 Aplicación local (Streamlit) con menú lateral:
